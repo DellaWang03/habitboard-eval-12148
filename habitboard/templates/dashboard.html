@@ -22,19 +22,23 @@
     {% for habit in page.items %}
       {% include "partials/habit_card.html" %}
     {% else %}
-      <p class="empty">No habits are available.</p>
+      <p class="empty">No habits match the current filters.</p>
     {% endfor %}
   </section>
 
   <nav class="pager" aria-label="Habit pagination">
+    {% set filter_params = {} %}
+    {% if q %}{% set _ = filter_params.update({"q": q}) %}{% endif %}
+    {% if status %}{% set _ = filter_params.update({"status": status}) %}{% endif %}
+    {% if tag %}{% set _ = filter_params.update({"tag": tag}) %}{% endif %}
     {% if page.has_prev %}
-      <a href="{{ url_for('habits', page=page.prev_num) }}">Previous</a>
+      <a href="{{ url_for('habits', page=page.prev_num, **filter_params) }}">Previous</a>
     {% else %}
       <span></span>
     {% endif %}
     <span>Page {{ page.page }} of {{ page.pages }}</span>
     {% if page.has_next %}
-      <a href="{{ url_for('habits', page=page.next_num) }}">Next</a>
+      <a href="{{ url_for('habits', page=page.next_num, **filter_params) }}">Next</a>
     {% endif %}
   </nav>
 {% endblock %}

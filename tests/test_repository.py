@@ -17,3 +17,9 @@ def test_status_and_tag_filters_still_work_without_search():
     results = filter_habits(status="active", tag="health")
 
     assert [habit.name for habit in results] == ["Evening walk", "Hydration check", "Stretch break"]
+
+
+def test_combines_search_status_and_tag_filters():
+    results = filter_habits(q="ava", status="active", tag="work")
+
+    assert [habit.name for habit in results] == ["Morning planning", "Code kata"]

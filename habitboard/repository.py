@@ -34,7 +34,6 @@ def filter_habits(q: str = "", status: str = "", tag: str = "") -> list[Habit]:
             or normalized_query in habit.owner.lower()
             or normalized_query in habit.notes.lower()
         ]
-        return sorted(habits, key=lambda habit: (-habit.streak, habit.name))
 
     if status:
         habits = [habit for habit in habits if habit.status == status]
